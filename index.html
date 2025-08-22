@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="demo">
+        <section class="flex-center">
+            <div class="card"></div>
+            <div class="box"></div>
+        </section>
+        <section class="flex-center justify-between flex-colgap-28">
+         <div class="boxs" ></div>
+         <div class="controls">
+      <button class="play">▶️ Play</button>
+      <button class="pause">⏸️ Pause</button>
+      <button class="resume">▶️ Resume</button>
+      <button class="restart">🔁 Restart</button>
+      <button class="reverse">⏪ Reverse</button>
+      <button class="repeat">🔂 Repeat</button>
+      
+         </div>
+        </section>
+    </div>         <button class="scroll-to-top" >&#8593;</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+</body>
+<script>
+   
+   gsap.to('.card', {
+    opacity: 1,
+    scale: 1,
+    duration: 5,
+    onComplete: () => {
+        gsap.to('.card', {
+            y: -20,
+            repeat: -1,
+            yoyo: true,
+            duration: 0.5,
+        });
+    }
+   });
+   gsap.to('.box', {
+    delay: 0.5,
+    opacity: 1,
+    rotation: 360,
+    background: '#ff6f61',
+    //borderRadius: '50%',
+    scale: 1.25,
+    duration: 2,
+    ease: 'bounce',
+    repeat: -1, /* if it is -1 repeat infinitely and 2 it repeat twice only*/
+    repeatDelay: 2, /* it will repeat in just 2 s*/
+    yoyo: true, /* if it's true Reverses the animation after each repeat */
+
+   });
+
+ const animation = gsap.to('.boxs',{
+        opacity: 1,
+        rotation: 360,
+        borderRadius: '50%',
+        scale: 1,
+        duration: 2,
+   });
+  const play = document.querySelector(".play");
+    const pause = document.querySelector(".pause");
+    const resume = document.querySelector(".resume");
+    const restart = document.querySelector(".restart");
+    const reverse = document.querySelector(".reverse");
+    const repeat = document.querySelector(".repeat");
+    const kill = document.querySelector(".kill");
+    const yoyo = document.querySelector(".yoyo");
+
+    play.addEventListener("click", () => animation.play());
+    pause.addEventListener("click", () => animation.pause());
+    resume.addEventListener("click", () => animation.resume());
+    restart.addEventListener("click", () => animation.restart());
+    reverse.addEventListener("click", () => animation.reverse());
+    repeat.addEventListener("click", () => {
+      animation.repeat(2);
+      animation.restart();
+    });
+    kill.addEventListener("click", () => animation.kill());
+    yoyo.addEventListener("click", () => {
+      animation.yoyo(true);
+      animation.repeat(1);
+      animation.restart();
+    });
+    const button = document.querySelector('.scroll-to-top');
+
+    window.addEventListener('scroll', () => {
+        if(window.scrollY > 100) {
+         button.classList.add('show');
+
+         if(!isFloating) {
+            gsap.to(button,{
+                y: -10,
+                duration: 0.01,
+                repeat: -1,
+                yoyo: true,
+                ease: 'sine.out',
+                opacity: 1,
+                
+            })
+            isFloating = true;
+         }
+        } else {
+            button.classList.remove('show');
+        }
+    });
+    button.addEventListener('mouseenter', () => {
+        gsap.to(button, {scale: 1.1, duration: 0.2 })
+    })
+    button.addEventListener('mouseleave', () => {
+        gsap.to(button, {scale: 1, duration: 0.2 })
+    })
+    button.addEventListener('click', () => {
+        window.scrollTo(0,0);
+    })
+</script>
+</html>
